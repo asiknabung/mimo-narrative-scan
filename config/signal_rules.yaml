@@ -1,0 +1,22 @@
+# Signal generation rules for Narrative Trade Signal Generator
+# Adjust thresholds to tune signal sensitivity
+
+narrative_detection:
+  min_cluster_size: 3          # Min keywords to form a narrative
+  similarity_threshold: 0.45   # TF-IDF cosine similarity cutoff
+  time_window_hours: 24        # Look-back window for social data
+
+signal_generation:
+  buy_threshold: 0.7           # Confidence >= 0.7 triggers BUY
+  sell_threshold: 0.3          # Confidence <= 0.3 triggers SELL
+  volume_spike_multiplier: 2.0 # Volume must be 2x avg for spike
+
+trend_momentum:
+  short_window: 5              # Short-term moving average (periods)
+  long_window: 20              # Long-term moving average (periods)
+  momentum_decay: 0.95         # Decay factor for older signals
+
+alerts:
+  min_confidence: 0.8          # Only alert on high-confidence signals
+  cooldown_minutes: 30         # Min gap between alerts per narrative
+  max_alerts_per_hour: 10      # Rate limit
